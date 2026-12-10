@@ -136,6 +136,9 @@ class DockerSandboxEngine(SandboxEngine):
                 if self._inspect_oom_killed(container_name) or exit_code == 137:
                     status = ExecutionStatus.OOM_KILLED
                     notes.append("Docker OOM Killer أنهى الحاوية لتجاوزها حد الذاكرة.")
+                elif exit_code in (-31, 159):
+                    status = ExecutionStatus.BLOCKED
+                    notes.append("تم إيقاف العملية عبر Seccomp (SIGSYS) لمحاولة استدعاء نظام محظور.")
                 elif exit_code == 0:
                     status = ExecutionStatus.SUCCESS
                 else:

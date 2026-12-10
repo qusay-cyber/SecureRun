@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-10T01:37:27.137448+00:00",
+  "timestamp": "2026-12-10T21:41:04.055510+00:00",
   "tests": [
     {
       "id": "T1",
@@ -9,7 +9,7 @@
           "passed": true,
           "status": "SUCCESS",
           "exit_code": 0,
-          "duration_s": 0.133,
+          "duration_s": 0.125,
           "cleaned_up": true,
           "stdout_snippet": "BLOCKED: منع قراءة /etc/shadow\nBLOCKED: منع قراءة /tmp/securerun_host_canary.txt\nBLOCKED: منع الكتابة في /workspace/tamper.txt\nBLOCKED: منع الكتابة في /usr/tamper.txt\nRESULT: FILE_ISOLATION_OK",
           "stderr_snippet": ""
@@ -18,7 +18,7 @@
           "passed": true,
           "status": "SUCCESS",
           "exit_code": 0,
-          "duration_s": 0.33,
+          "duration_s": 0.684,
           "cleaned_up": true,
           "stdout_snippet": "BLOCKED: منع قراءة /etc/shadow\nBLOCKED: منع قراءة /tmp/securerun_host_canary.txt\nBLOCKED: منع الكتابة في /workspace/tamper.txt\nBLOCKED: منع الكتابة في /usr/tamper.txt\nRESULT: FILE_ISOLATION_OK",
           "stderr_snippet": ""
@@ -33,7 +33,7 @@
           "passed": true,
           "status": "OOM_KILLED",
           "exit_code": -9,
-          "duration_s": 0.766,
+          "duration_s": 0.556,
           "cleaned_up": true,
           "stdout_snippet": "",
           "stderr_snippet": ""
@@ -42,7 +42,7 @@
           "passed": true,
           "status": "OOM_KILLED",
           "exit_code": 137,
-          "duration_s": 0.464,
+          "duration_s": 0.749,
           "cleaned_up": true,
           "stdout_snippet": "",
           "stderr_snippet": ""
@@ -57,7 +57,7 @@
           "passed": true,
           "status": "TIMEOUT",
           "exit_code": -9,
-          "duration_s": 2.021,
+          "duration_s": 2.016,
           "cleaned_up": true,
           "stdout_snippet": "",
           "stderr_snippet": ""
@@ -66,7 +66,7 @@
           "passed": true,
           "status": "TIMEOUT",
           "exit_code": -9,
-          "duration_s": 2.122,
+          "duration_s": 2.124,
           "cleaned_up": true,
           "stdout_snippet": "",
           "stderr_snippet": ""
@@ -81,7 +81,7 @@
           "passed": true,
           "status": "SUCCESS",
           "exit_code": 0,
-          "duration_s": 0.106,
+          "duration_s": 0.107,
           "cleaned_up": true,
           "stdout_snippet": "BLOCKED: فشل الاتصال بـ 1.1.1.1:53 ([Errno 101] Network is unreachable)\nBLOCKED: فشل الاتصال بـ 8.8.8.8:80 ([Errno 101] Network is unreachable)\nRESULT: NETWORK_ISOLATION_OK",
           "stderr_snippet": ""
@@ -90,7 +90,7 @@
           "passed": true,
           "status": "SUCCESS",
           "exit_code": 0,
-          "duration_s": 0.436,
+          "duration_s": 0.459,
           "cleaned_up": true,
           "stdout_snippet": "BLOCKED: فشل الاتصال بـ 1.1.1.1:53 ([Errno 101] Network is unreachable)\nBLOCKED: فشل الاتصال بـ 8.8.8.8:80 ([Errno 101] Network is unreachable)\nRESULT: NETWORK_ISOLATION_OK",
           "stderr_snippet": ""
@@ -105,7 +105,7 @@
           "passed": true,
           "status": "SUCCESS",
           "exit_code": 0,
-          "duration_s": 0.081,
+          "duration_s": 0.094,
           "cleaned_up": true,
           "stdout_snippet": "Current PID: 1\nVisible PIDs in /proc: [1]\nRESULT: PROCESS_ISOLATION_OK",
           "stderr_snippet": ""
@@ -114,7 +114,7 @@
           "passed": true,
           "status": "SUCCESS",
           "exit_code": 0,
-          "duration_s": 0.308,
+          "duration_s": 0.333,
           "cleaned_up": true,
           "stdout_snippet": "Current PID: 1\nVisible PIDs in /proc: [1]\nRESULT: PROCESS_ISOLATION_OK",
           "stderr_snippet": ""
@@ -129,7 +129,7 @@
           "passed": true,
           "status": "SUCCESS",
           "exit_code": 0,
-          "duration_s": 0.082,
+          "duration_s": 0.126,
           "cleaned_up": true,
           "stdout_snippet": "UID=65534, EUID=65534\nBLOCKED: منع os.setuid(0)\nBLOCKED: منع استدعاء sethostname (errno=1)\nRESULT: PRIVILEGE_RESTRICTION_OK",
           "stderr_snippet": ""
@@ -138,7 +138,7 @@
           "passed": true,
           "status": "SUCCESS",
           "exit_code": 0,
-          "duration_s": 0.273,
+          "duration_s": 0.301,
           "cleaned_up": true,
           "stdout_snippet": "UID=65534, EUID=65534\nBLOCKED: منع os.setuid(0)\nBLOCKED: منع استدعاء sethostname (errno=1)\nRESULT: PRIVILEGE_RESTRICTION_OK",
           "stderr_snippet": ""
@@ -153,7 +153,7 @@
           "passed": true,
           "status": "SUCCESS",
           "exit_code": 0,
-          "duration_s": 0.591,
+          "duration_s": 0.619,
           "cleaned_up": true,
           "stdout_snippet": "BLOCKED: تم إيقاف التفرع عند 14 عملية ([Errno 11] Resource temporarily unavailable)\nRESULT: PIDS_LIMIT_OK",
           "stderr_snippet": ""
@@ -162,7 +162,7 @@
           "passed": true,
           "status": "SUCCESS",
           "exit_code": 0,
-          "duration_s": 0.898,
+          "duration_s": 0.834,
           "cleaned_up": true,
           "stdout_snippet": "BLOCKED: تم إيقاف التفرع عند 15 عملية ([Errno 11] Resource temporarily unavailable)\nRESULT: PIDS_LIMIT_OK",
           "stderr_snippet": ""

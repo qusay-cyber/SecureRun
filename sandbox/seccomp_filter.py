@@ -28,6 +28,17 @@ BLOCKED_SYSCALLS = [
     "acct",
     "unshare",
     "setns",
+    "open_by_handle_at",
+    "io_uring_setup",
+    "io_uring_enter",
+    "io_uring_register",
+    "userfaultfd",
+    "perf_event_open",
+    "keyctl",
+    "add_key",
+    "request_key",
+    "process_vm_readv",
+    "process_vm_writev",
 ]
 
 

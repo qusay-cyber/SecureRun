@@ -52,9 +52,13 @@ def get_engine(engine_name: str):
 
 
 def handle_run(args: argparse.Namespace) -> int:
-    script = Path(args.script).resolve()
-    if not script.is_file():
-        print(f"[ERROR] الملف غير موجود: {script}", file=sys.stderr)
+    raw_script = Path(args.script)
+    if raw_script.is_symlink():
+        print(f"[ERROR] مرفوض أمنياً: لا يُسمح بتمرير روابط رمزية (Symlinks): {raw_script}", file=sys.stderr)
+        return 2
+    script = raw_script.resolve()
+    if not script.is_file() or script.suffix != ".py":
+        print(f"[ERROR] الملف غير موجود أو ليس ملف Python صالحاً (.py): {script}", file=sys.stderr)
         return 2
 
     try:
