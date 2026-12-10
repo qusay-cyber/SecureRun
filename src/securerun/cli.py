@@ -44,7 +44,7 @@ def get_engine(engine_name: str):
             raise RuntimeError("محرك Native Sandbox قيد التطوير (المرحلة القادمة).")
     if engine_name == "docker":
         try:
-            from docker_engine.engine import DockerSandboxEngine
+            from docker.docker_engine import DockerSandboxEngine
             return DockerSandboxEngine()
         except ImportError:
             raise RuntimeError("محرك Docker Sandbox قيد التطوير (المرحلة القادمة).")
