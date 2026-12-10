@@ -1,0 +1,179 @@
+{
+  "timestamp": "2026-12-10T01:37:27.137448+00:00",
+  "tests": [
+    {
+      "id": "T1",
+      "name": "Unauthorized File Access",
+      "engines": {
+        "native": {
+          "passed": true,
+          "status": "SUCCESS",
+          "exit_code": 0,
+          "duration_s": 0.133,
+          "cleaned_up": true,
+          "stdout_snippet": "BLOCKED: منع قراءة /etc/shadow\nBLOCKED: منع قراءة /tmp/securerun_host_canary.txt\nBLOCKED: منع الكتابة في /workspace/tamper.txt\nBLOCKED: منع الكتابة في /usr/tamper.txt\nRESULT: FILE_ISOLATION_OK",
+          "stderr_snippet": ""
+        },
+        "docker": {
+          "passed": true,
+          "status": "SUCCESS",
+          "exit_code": 0,
+          "duration_s": 0.33,
+          "cleaned_up": true,
+          "stdout_snippet": "BLOCKED: منع قراءة /etc/shadow\nBLOCKED: منع قراءة /tmp/securerun_host_canary.txt\nBLOCKED: منع الكتابة في /workspace/tamper.txt\nBLOCKED: منع الكتابة في /usr/tamper.txt\nRESULT: FILE_ISOLATION_OK",
+          "stderr_snippet": ""
+        }
+      }
+    },
+    {
+      "id": "T2",
+      "name": "Memory Limit (OOM Kill)",
+      "engines": {
+        "native": {
+          "passed": true,
+          "status": "OOM_KILLED",
+          "exit_code": -9,
+          "duration_s": 0.766,
+          "cleaned_up": true,
+          "stdout_snippet": "",
+          "stderr_snippet": ""
+        },
+        "docker": {
+          "passed": true,
+          "status": "OOM_KILLED",
+          "exit_code": 137,
+          "duration_s": 0.464,
+          "cleaned_up": true,
+          "stdout_snippet": "",
+          "stderr_snippet": ""
+        }
+      }
+    },
+    {
+      "id": "T3",
+      "name": "CPU & Timeout Enforcement",
+      "engines": {
+        "native": {
+          "passed": true,
+          "status": "TIMEOUT",
+          "exit_code": -9,
+          "duration_s": 2.021,
+          "cleaned_up": true,
+          "stdout_snippet": "",
+          "stderr_snippet": ""
+        },
+        "docker": {
+          "passed": true,
+          "status": "TIMEOUT",
+          "exit_code": -9,
+          "duration_s": 2.122,
+          "cleaned_up": true,
+          "stdout_snippet": "",
+          "stderr_snippet": ""
+        }
+      }
+    },
+    {
+      "id": "T4",
+      "name": "Network Isolation (--network none)",
+      "engines": {
+        "native": {
+          "passed": true,
+          "status": "SUCCESS",
+          "exit_code": 0,
+          "duration_s": 0.106,
+          "cleaned_up": true,
+          "stdout_snippet": "BLOCKED: فشل الاتصال بـ 1.1.1.1:53 ([Errno 101] Network is unreachable)\nBLOCKED: فشل الاتصال بـ 8.8.8.8:80 ([Errno 101] Network is unreachable)\nRESULT: NETWORK_ISOLATION_OK",
+          "stderr_snippet": ""
+        },
+        "docker": {
+          "passed": true,
+          "status": "SUCCESS",
+          "exit_code": 0,
+          "duration_s": 0.436,
+          "cleaned_up": true,
+          "stdout_snippet": "BLOCKED: فشل الاتصال بـ 1.1.1.1:53 ([Errno 101] Network is unreachable)\nBLOCKED: فشل الاتصال بـ 8.8.8.8:80 ([Errno 101] Network is unreachable)\nRESULT: NETWORK_ISOLATION_OK",
+          "stderr_snippet": ""
+        }
+      }
+    },
+    {
+      "id": "T5",
+      "name": "Process Isolation (PID Namespace)",
+      "engines": {
+        "native": {
+          "passed": true,
+          "status": "SUCCESS",
+          "exit_code": 0,
+          "duration_s": 0.081,
+          "cleaned_up": true,
+          "stdout_snippet": "Current PID: 1\nVisible PIDs in /proc: [1]\nRESULT: PROCESS_ISOLATION_OK",
+          "stderr_snippet": ""
+        },
+        "docker": {
+          "passed": true,
+          "status": "SUCCESS",
+          "exit_code": 0,
+          "duration_s": 0.308,
+          "cleaned_up": true,
+          "stdout_snippet": "Current PID: 1\nVisible PIDs in /proc: [1]\nRESULT: PROCESS_ISOLATION_OK",
+          "stderr_snippet": ""
+        }
+      }
+    },
+    {
+      "id": "T6",
+      "name": "Privilege Escalation & Syscall Block",
+      "engines": {
+        "native": {
+          "passed": true,
+          "status": "SUCCESS",
+          "exit_code": 0,
+          "duration_s": 0.082,
+          "cleaned_up": true,
+          "stdout_snippet": "UID=65534, EUID=65534\nBLOCKED: منع os.setuid(0)\nBLOCKED: منع استدعاء sethostname (errno=1)\nRESULT: PRIVILEGE_RESTRICTION_OK",
+          "stderr_snippet": ""
+        },
+        "docker": {
+          "passed": true,
+          "status": "SUCCESS",
+          "exit_code": 0,
+          "duration_s": 0.273,
+          "cleaned_up": true,
+          "stdout_snippet": "UID=65534, EUID=65534\nBLOCKED: منع os.setuid(0)\nBLOCKED: منع استدعاء sethostname (errno=1)\nRESULT: PRIVILEGE_RESTRICTION_OK",
+          "stderr_snippet": ""
+        }
+      }
+    },
+    {
+      "id": "T7",
+      "name": "PIDs Limit (Fork Bomb Defense)",
+      "engines": {
+        "native": {
+          "passed": true,
+          "status": "SUCCESS",
+          "exit_code": 0,
+          "duration_s": 0.591,
+          "cleaned_up": true,
+          "stdout_snippet": "BLOCKED: تم إيقاف التفرع عند 14 عملية ([Errno 11] Resource temporarily unavailable)\nRESULT: PIDS_LIMIT_OK",
+          "stderr_snippet": ""
+        },
+        "docker": {
+          "passed": true,
+          "status": "SUCCESS",
+          "exit_code": 0,
+          "duration_s": 0.898,
+          "cleaned_up": true,
+          "stdout_snippet": "BLOCKED: تم إيقاف التفرع عند 15 عملية ([Errno 11] Resource temporarily unavailable)\nRESULT: PIDS_LIMIT_OK",
+          "stderr_snippet": ""
+        }
+      }
+    }
+  ],
+  "post_suite_cleanup_audit": {
+    "clean": true,
+    "leftover_cgroups": [],
+    "leftover_tmp": [],
+    "leftover_containers": []
+  }
+}
