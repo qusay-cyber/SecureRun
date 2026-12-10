@@ -86,6 +86,9 @@ class NativeSandboxEngine(SandboxEngine):
                 if cgroup.was_oom_killed():
                     status = ExecutionStatus.OOM_KILLED
                     notes.append("Cgroups v2 OOM Killer أنهى العملية لتجاوزها حد الذاكرة.")
+                elif exit_code in (-31, 159):
+                    status = ExecutionStatus.BLOCKED
+                    notes.append("تم إيقاف العملية عبر Seccomp (SIGSYS) لمحاولة استدعاء نظام محظور.")
                 elif exit_code == 0:
                     status = ExecutionStatus.SUCCESS
                 else:
