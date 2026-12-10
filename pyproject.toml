@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "securerun"
+version = "0.1.0"
+description = "Linux Secure Execution Engine supporting Native Linux Sandbox and Hardened Docker"
+readme = "README.md"
+requires-python = ">=3.10"
+
+[project.scripts]
+securerun = "securerun.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src", "."]
+include = ["securerun*", "sandbox*"]
