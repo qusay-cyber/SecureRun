@@ -14,4 +14,4 @@ securerun = "securerun.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src", "."]
-include = ["securerun*", "sandbox*"]
+include = ["securerun*", "sandbox*", "docker*"]
